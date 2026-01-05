@@ -1,0 +1,159 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar container */
+.navbar {
+  height: 60px;
+  background: linear-gradient(90deg, #0a0f2c, #0d1b4c);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  font-family: Arial, sans-serif;
+}
+
+/* Logo */
+.navbar-logo {
+  color: #4da3ff;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Links list */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+/* Links */
+.navbar-links a {
+  text-decoration: none;
+  color: #e0e0e0;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.navbar-links a:hover {
+  color: #4da3ff;
+  border-bottom: 2px solid #4da3ff;
+  padding-bottom: 4px;
+}
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(2, 6, 23, 0.8); /* semi-transparent dark */
+  backdrop-filter: blur(12px); /* glass effect */
+  border-bottom: 1px solid rgba(77,163,255,0.2);
+  box-shadow: 0 0 20px rgba(77,163,255,0.15); /* subtle glow */
+  transition: all 0.3s ease;
+}
+
+/* GLOW ON SCROLL */
+.navbar.scrolled {
+  background: rgba(2, 6, 23, 0.95);
+  box-shadow: 0 0 35px rgba(77,163,255,0.25);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LINKS */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar-links li a {
+  position: relative;
+  text-decoration: none;
+  font-size: 15px;
+  color: #cbd5f5;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+/* UNDERLINE ANIMATION + NEON GLOW */
+.navbar-links li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #4da3ff;
+  box-shadow: 0 0 10px #4da3ff, 0 0 20px #4da3ff;
+  transition: width 0.3s ease;
+}
+
+.navbar-links li a:hover::after {
+  width: 100%;
+}
+
+.navbar-links li a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px #4da3ff;
+}
+
+/* REGISTER BUTTON GLOW */
+.register-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2563eb, #4da3ff);
+  color: white !important;
+  box-shadow: 0 0 15px rgba(77,163,255,0.4);
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  box-shadow: 0 0 25px rgba(77,163,255,0.7), 0 0 35px rgba(77,163,255,0.4) inset;
+  transform: translateY(-2px);
+}
+
+/* OPTIONAL: FLOATING LIGHT DOTS ON NAVBAR */
+.navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(77,163,255,0.1) 2px, transparent 2px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  animation: floatDots 15s linear infinite;
+  z-index: -1;
+}
+
+@keyframes floatDots {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 40px; }
+}
+.navbar-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between; /* logo left, links right */
+  align-items: center;
+}
+
+/* LINKS - push everything to the right */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin-left: auto; /* pushes links to far right */
+}

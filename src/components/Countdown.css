@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Section */
+.countdown-hero {
+  padding: 90px 20px;
+  background: radial-gradient(circle at top, #0f2a5f, #020617);
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow background */
+.countdown-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(77,163,255,0.15), transparent 70%);
+  animation: glowMove 6s infinite alternate;
+}
+
+@keyframes glowMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.2); }
+}
+
+/* Heading */
+.countdown-heading {
+  font-size: 38px;
+  color: #4da3ff;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 15px rgba(77,163,255,0.6);
+}
+
+/* Wrapper */
+.countdown-glow-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass card */
+.time-glass {
+  width: 140px;
+  height: 140px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(77, 163, 255, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 25px rgba(77,163,255,0.25);
+  transition: transform 0.3s ease;
+}
+
+.time-glass:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+/* Number */
+.time-value {
+  font-size: 42px;
+  font-weight: bold;
+  color: #93c5fd;
+  text-shadow: 0 0 12px rgba(147,197,253,0.8);
+}
+
+/* Label */
+.time-label {
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #e5e7eb;
+  margin-top: 6px;
+}
+
+/* Pulse animation for seconds */
+.pulse {
+  animation: pulseGlow 1s infinite;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 20px rgba(77,163,255,0.4); }
+  50% { box-shadow: 0 0 35px rgba(77,163,255,0.9); }
+  100% { box-shadow: 0 0 20px rgba(77,163,255,0.4); }
+}
+
+/* Live */
+.event-live {
+  font-size: 26px;
+  font-weight: bold;
+  color: #22c55e;
+  text-shadow: 0 0 15px rgba(34,197,94,0.7);
+}
