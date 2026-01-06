@@ -1,6 +1,6 @@
 import "./Home.css";
 import Countdown from "./Countdown";
-import hashLogo from "/myimage.jpg";
+import hashLogo from "/myimage2.png";
 import { Link } from "react-router-dom";
 
 const Home = () => {
