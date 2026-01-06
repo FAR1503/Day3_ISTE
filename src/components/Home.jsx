@@ -1,32 +1,41 @@
 import "./Home.css";
 import Countdown from "./Countdown";
-
+import hashLogo from "/vite.svg";
 const Home = () => {
   return (
     <div className="home">
 
       {/* HERO SECTION */}
-      <section className="home-hero">
-        <div className="hero-lights"></div>
+<section className="home-hero">
+  <div className="hero-lights"></div>
 
-        
-        <div className="hero-content">
-          <h1>
-            HASH <span>2026</span>
-          </h1>
+  <div className="hero-content">
 
-          <p className="tagline">
-            Where Ideas Turn Into <span>Innovation</span>
-          </p>
+    {/* LOGO */}
+    <img
+      src={hashLogo}
+      alt="HASH Event Logo"
+      className="hash-logo"
+    />
 
-          
+    {/* TEXT */}
+    <h1>
+      HASH <span>2026</span>
+    </h1>
 
-          <div className="hero-buttons">
-            <button className="btn primary">Register</button>
-            <button className="btn outline">View Events</button>
-          </div>
-        </div>
-      </section>
+    <p className="tagline">
+      Where Ideas Turn Into <span>Innovation</span>
+    </p>
+
+    {/* BUTTONS */}
+    <div className="hero-buttons">
+      <button className="btn primary">Register</button>
+      <button className="btn outline">View Events</button>
+    </div>
+
+  </div>
+</section>
+
 
       {/* WHAT IS HASH */}
       <section className="about-hash">
