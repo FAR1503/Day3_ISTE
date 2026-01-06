@@ -1,6 +1,8 @@
 import "./Home.css";
 import Countdown from "./Countdown";
-import hashLogo from "/vite.svg";
+import hashLogo from "/myimage.jpg";
+import { Link } from "react-router-dom";
+
 const Home = () => {
   return (
     <div className="home">
@@ -28,10 +30,16 @@ const Home = () => {
     </p>
 
     {/* BUTTONS */}
-    <div className="hero-buttons">
-      <button className="btn primary">Register</button>
-      <button className="btn outline">View Events</button>
-    </div>
+<div className="hero-buttons">
+  <Link to="/register" className="btn primary">
+    Register
+  </Link>
+
+  <Link to="/events" className="btn outline">
+    View Events
+  </Link>
+</div>
+
 
   </div>
 </section>

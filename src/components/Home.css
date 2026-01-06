@@ -6,28 +6,38 @@
 /* HERO ONLY */
 .home-hero {
   position: relative;
-  padding: 120px 20px 100px;
-  text-align: center;
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at top,
+    #1a1a1a,
+    #0a0a0a 70%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
   overflow: hidden;
 }
 
+
 /* Light glow */
-.hero-lights::before,
-.hero-lights::after {
-  content: "";
+.hero-lights {
   position: absolute;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(77,163,255,0.3), transparent 70%);
-  border-radius: 50%;
-  animation: float 8s infinite alternate;
+  inset: 0;
+  background:
+    linear-gradient(
+      120deg,
+      transparent 40%,
+      rgba(255,255,255,0.04),
+      transparent 60%
+    );
+  animation: lightMove 10s linear infinite;
 }
 
-.hero-lights::after {
-  top: 60%;
-  left: 65%;
-  animation-duration: 10s;
+@keyframes lightMove {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
+
 
 @keyframes float {
   from { transform: translateY(0); }
@@ -36,25 +46,38 @@
 
 /* Content */
 .hero-content h1 {
-  font-size: 52px;
-  letter-spacing: 3px;
+  font-size: 64px;
+  letter-spacing: 4px;
+  color: #ffffff;
 }
 
 .hero-content h1 span {
-  background: linear-gradient(90deg, #4da3ff, #93c5fd);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-weight: 300;
+  color: #bfbfbf;
 }
 
 .tagline {
   font-size: 20px;
-  margin: 15px 0 30px;
+  color: #d1d1d1;
 }
 
 .tagline span {
-  color: #4da3ff;
-  text-shadow: 0 0 10px rgba(77,163,255,0.6);
+  color: #ffffff;
+  font-weight: 500;
 }
+.hero-content::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.08),
+    transparent 70%
+  );
+  z-index: -1;
+}
+
 
 /* Buttons */
 .hero-buttons {
@@ -306,8 +329,13 @@
 }
 
 .hash-logo {
-  width: 140px;   /* adjust if needed */
-  height: auto;
-  margin-bottom: 10px;
-  filter: drop-shadow(0 0 20px rgba(77,163,255,0.6));
+  width: 160px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 12px rgba(255,255,255,0.15));
 }
+.btn {
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+}
+
